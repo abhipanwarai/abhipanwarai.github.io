@@ -1,1242 +1,335 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abhishek Panwar | Freelance Data Analyst — Power BI &amp; SQL</title>
-    <meta name="description" content="Abhishek Panwar is a freelance data analyst helping businesses turn messy data into clear Power BI dashboards, reliable Excel reports and SQL insights." />
-    <meta name="keywords" content="freelance data analyst, Power BI developer, SQL analyst, Excel reporting, dashboard developer" />
-    <meta name="author" content="Abhishek Panwar" />
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="Abhishek Panwar | Freelance Data Analyst" />
-    <meta property="og:description" content="Turning messy data into clear Power BI dashboards and SQL insights." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="./assets/abhishek.jpeg" />
-
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-      :root {
-        --bg: #f9fafb;
-        --bg-alt: #ffffff;
-        --text: #1f2937;
-        --text-muted: #4b5563;
-        --heading: #1e3a8a;
-        --accent: #2563eb;
-        --accent-hover: #1e40af;
-        --card-bg: #ffffff;
-        --card-shadow: 0 2px 8px rgba(0,0,0,0.06);
-        --card-shadow-hover: 0 8px 20px rgba(0,0,0,0.1);
-        --border: #e5e7eb;
-        --footer-bg: #111827;
-        --footer-text: #9ca3af;
-        --tag-bg: #dbeafe;
-        --tag-text: #1e40af;
-        --header-grad: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-      }
-      body.dark {
-        --bg: #0f172a;
-        --bg-alt: #1e293b;
-        --text: #e2e8f0;
-        --text-muted: #94a3b8;
-        --heading: #93c5fd;
-        --accent: #3b82f6;
-        --accent-hover: #60a5fa;
-        --card-bg: #1e293b;
-        --card-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        --card-shadow-hover: 0 8px 20px rgba(0,0,0,0.5);
-        --border: #334155;
-        --footer-bg: #020617;
-        --footer-text: #94a3b8;
-        --tag-bg: #1e3a8a;
-        --tag-text: #bfdbfe;
-        --header-grad: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      }
-
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        line-height: 1.6;
-        color: var(--text);
-        background: var(--bg);
-        transition: background 0.3s ease, color 0.3s ease;
-      }
-      a { color: var(--accent); text-decoration: none; transition: color 0.2s ease; }
-      a:hover { text-decoration: underline; }
-
-      .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-      section { padding: 60px 0; }
-
-      /* THEME TOGGLE */
-      .theme-toggle {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        z-index: 1000;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.2);
-        backdrop-filter: blur(10px);
-        border: 2px solid rgba(255,255,255,0.4);
-        color: #fff;
-        font-size: 20px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background 0.2s ease, transform 0.2s ease;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      }
-      .theme-toggle:hover { background: rgba(255,255,255,0.35); transform: scale(1.1); }
-      body.dark .theme-toggle { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); }
-
-      /* HEADER */
-      header {
-        background: var(--header-grad);
-        color: #fff;
-        padding: 80px 0 60px;
-        text-align: center;
-        transition: background 0.3s ease;
-      }
-      .profile-photo {
-        width: 160px;
-        height: 160px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 4px solid rgba(255,255,255,0.85);
-        box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-        margin-bottom: 20px;
-      }
-      header h1 { font-size: 2.5rem; margin-bottom: 12px; font-weight: 800; }
-      header p.tagline { font-size: 1.15rem; opacity: 0.9; margin-bottom: 16px; }
-
-      .available-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: rgba(16, 185, 129, 0.15);
-        border: 1px solid rgba(16, 185, 129, 0.4);
-        color: #d1fae5;
-        padding: 6px 14px;
-        border-radius: 20px;
-        font-size: 0.85rem;
-        font-weight: 500;
-        margin-bottom: 20px;
-      }
-      .pulse-dot {
-        width: 8px;
-        height: 8px;
-        background: #10b981;
-        border-radius: 50%;
-        position: relative;
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-        animation: pulse 2s infinite;
-      }
-      @keyframes pulse {
-        0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-        70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-      }
-
-      .btn {
-        display: inline-block;
-        background: #fff;
-        color: #1e3a8a;
-        padding: 12px 24px;
-        border-radius: 6px;
-        font-weight: 600;
-        transition: transform 0.15s ease, background 0.2s ease;
-        margin: 4px;
-        border: none;
-        cursor: pointer;
-        font-family: inherit;
-        font-size: 1rem;
-      }
-      .btn:hover { transform: translateY(-2px); text-decoration: none; }
-      .btn.outline { background: transparent; color: #fff; border: 2px solid #fff; }
-      .btn.resume { background: #10b981; color: #fff; }
-      .btn.resume:hover { background: #059669; }
-
-      .social-links {
-        margin-top: 26px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 18px;
-      }
-      .social-links a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.15);
-        transition: background 0.2s ease, transform 0.2s ease;
-      }
-      .social-links a:hover { background: rgba(255,255,255,0.3); transform: translateY(-3px); }
-      .social-links svg { width: 22px; height: 22px; fill: #ffffff; }
-
-      h2 {
-        font-size: 1.8rem;
-        margin-bottom: 20px;
-        color: var(--heading);
-        border-bottom: 3px solid var(--accent);
-        display: inline-block;
-        padding-bottom: 4px;
-        transition: color 0.3s ease;
-      }
-      .about p { margin-bottom: 14px; font-size: 1.05rem; color: var(--text); }
-
-      /* STATS */
-      .stats-section { background: var(--bg-alt); padding: 50px 0; transition: background 0.3s ease; }
-      .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px; text-align: center; }
-      .stat-item {
-        padding: 20px 10px;
-        background: var(--card-bg);
-        border-radius: 12px;
-        box-shadow: var(--card-shadow);
-        transition: transform 0.2s ease, background 0.3s ease;
-      }
-      .stat-item:hover { transform: translateY(-4px); }
-      .stat-number { font-size: 2.2rem; font-weight: 800; color: var(--accent); display: block; line-height: 1; margin-bottom: 8px; }
-      .stat-label { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
-
-      /* SKILLS */
-      .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-top: 20px; }
-      .skill-card {
-        background: var(--card-bg);
-        padding: 24px;
-        border-radius: 10px;
-        box-shadow: var(--card-shadow);
-        border-left: 4px solid var(--accent);
-        transition: transform 0.2s ease, background 0.3s ease;
-        display: flex;
-        flex-direction: column;
-      }
-      .skill-card:hover { transform: translateY(-4px); }
-      .skill-icon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 44px;
-        height: 44px;
-        border-radius: 10px;
-        background: var(--tag-bg);
-        font-size: 22px;
-        margin-bottom: 12px;
-      }
-      .skill-card h3 { color: var(--heading); margin-bottom: 10px; font-size: 1.1rem; }
-      .skill-card p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.55; }
-
-      /* PROJECTS */
-      .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 20px; }
-      .project-card {
-        background: var(--card-bg);
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: var(--card-shadow);
-        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
-        display: flex;
-        flex-direction: column;
-      }
-      .project-card:hover { transform: translateY(-5px); box-shadow: var(--card-shadow-hover); }
-
-      .project-image {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        overflow: hidden;
-        background: var(--bg-alt);
-        position: relative;
-        cursor: zoom-in;
-      }
-      .project-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.4s ease;
-      }
-      .project-card:hover .project-image img { transform: scale(1.04); }
-      .project-image::after {
-        content: "🔍 Click to enlarge";
-        position: absolute;
-        bottom: 10px;
-        right: 10px;
-        background: rgba(0,0,0,0.65);
-        color: #fff;
-        padding: 4px 10px;
-        border-radius: 20px;
-        font-size: 0.72rem;
-        font-weight: 500;
-        opacity: 0;
-        transition: opacity 0.25s ease;
-        pointer-events: none;
-      }
-      .project-image:hover::after { opacity: 1; }
-
-      .project-body { padding: 22px; display: flex; flex-direction: column; flex-grow: 1; }
-      .project-card h3 {
-        color: var(--heading);
-        margin-bottom: 10px;
-        font-size: 1.1rem;
-        line-height: 1.35;
-        word-break: break-word;
-      }
-      .project-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px; flex-grow: 1; line-height: 1.55; }
-      .project-tags { margin-bottom: 14px; }
-      .tag {
-        display: inline-block;
-        background: var(--tag-bg);
-        color: var(--tag-text);
-        padding: 4px 10px;
-        border-radius: 12px;
-        font-size: 0.78rem;
-        font-weight: 500;
-        margin-right: 6px;
-        margin-bottom: 6px;
-      }
-      .project-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: var(--accent);
-        margin-top: auto;
-      }
-      .project-link:hover { color: var(--accent-hover); text-decoration: none; }
-      .project-link svg { width: 16px; height: 16px; fill: currentColor; }
-
-      /* LIGHTBOX */
-      .lightbox {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.92);
-        z-index: 2000;
-        align-items: center;
-        justify-content: center;
-        padding: 40px 20px;
-        cursor: zoom-out;
-        animation: fadeIn 0.25s ease;
-      }
-      .lightbox.open { display: flex; }
-      .lightbox img {
-        max-width: 100%;
-        max-height: 90vh;
-        border-radius: 8px;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-        cursor: default;
-      }
-      .lightbox-close {
-        position: absolute;
-        top: 20px;
-        right: 24px;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.15);
-        border: none;
-        color: #fff;
-        font-size: 24px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background 0.2s ease;
-      }
-      .lightbox-close:hover { background: rgba(255,255,255,0.3); }
-      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-      /* GITHUB REPOS */
-      .github-section { background: var(--bg-alt); transition: background 0.3s ease; }
-      .repos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-top: 20px; }
-      .repo-card {
-        background: var(--card-bg);
-        border-radius: 10px;
-        padding: 22px;
-        box-shadow: var(--card-shadow);
-        border-top: 3px solid var(--accent);
-        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
-        display: flex;
-        flex-direction: column;
-      }
-      .repo-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); }
-      .repo-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-      .repo-header svg { width: 20px; height: 20px; fill: var(--accent); flex-shrink: 0; }
-      .repo-name {
-        font-size: 1.05rem;
-        font-weight: 700;
-        color: var(--heading);
-        word-break: break-word;
-      }
-      .repo-name:hover { color: var(--accent); }
-      .repo-meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 14px;
-        font-size: 0.8rem;
-        color: var(--text-muted);
-        padding-top: 12px;
-        border-top: 1px solid var(--border);
-        margin-top: auto;
-      }
-      .repo-lang { display: inline-flex; align-items: center; gap: 6px; }
-      .lang-dot { width: 10px; height: 10px; border-radius: 50%; }
-      .repo-meta-item { display: inline-flex; align-items: center; gap: 4px; }
-      .repo-meta-item svg { width: 14px; height: 14px; fill: var(--text-muted); }
-      .repos-loading, .repos-error {
-        text-align: center;
-        padding: 40px 20px;
-        color: var(--text-muted);
-        font-size: 0.95rem;
-      }
-      .repos-error a { font-weight: 600; }
-
-      /* CERTIFICATIONS */
-      .certs-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 20px;
-        margin-top: 20px;
-      }
-      .cert-card {
-        background: var(--card-bg);
-        border-radius: 10px;
-        padding: 22px;
-        box-shadow: var(--card-shadow);
-        border-left: 4px solid var(--accent);
-        transition: transform 0.2s ease, background 0.3s ease, box-shadow 0.2s ease;
-        display: flex;
-        flex-direction: column;
-        text-decoration: none;
-        color: inherit;
-        position: relative;
-      }
-      .cert-card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--card-shadow-hover);
-        text-decoration: none;
-        color: inherit;
-      }
-      .cert-badge {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 42px;
-        height: 42px;
-        border-radius: 10px;
-        background: var(--tag-bg);
-        color: var(--tag-text);
-        font-size: 20px;
-        margin-bottom: 12px;
-      }
-      .cert-title {
-        font-size: 0.98rem;
-        font-weight: 700;
-        color: var(--heading);
-        margin-bottom: 6px;
-        line-height: 1.4;
-      }
-      .cert-issuer { font-size: 0.85rem; color: var(--text-muted); }
-      .cert-issuer strong { color: var(--text); font-weight: 600; }
-      .cert-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 12px;
-      }
-      .cert-year {
-        display: inline-block;
-        background: var(--tag-bg);
-        color: var(--tag-text);
-        padding: 2px 10px;
-        border-radius: 10px;
-        font-size: 0.75rem;
-        font-weight: 600;
-      }
-      .cert-verify {
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: var(--accent);
-        opacity: 0.85;
-      }
-      .cert-card:hover .cert-verify { opacity: 1; }
-
-      .cert-cta-wrapper { text-align: center; margin-top: 30px; }
-      .cert-cta-wrapper .btn {
-        background: var(--accent);
-        color: #fff;
-        padding: 14px 28px;
-        font-weight: 600;
-      }
-      .cert-cta-wrapper .btn:hover { background: var(--accent-hover); }
-
-      /* CERT MODAL */
-      .cert-modal {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.7);
-        z-index: 1500;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        animation: fadeIn 0.2s ease;
-      }
-      .cert-modal.open { display: flex; }
-      .cert-modal-content {
-        background: var(--bg);
-        border-radius: 14px;
-        max-width: 720px;
-        width: 100%;
-        max-height: 88vh;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-        box-shadow: 0 30px 80px rgba(0,0,0,0.4);
-      }
-      .cert-modal-header {
-        padding: 20px 24px;
-        border-bottom: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background: var(--bg-alt);
-      }
-      .cert-modal-header h3 {
-        font-size: 1.15rem;
-        color: var(--heading);
-        font-weight: 700;
-      }
-      .cert-modal-close {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background: transparent;
-        border: none;
-        color: var(--text-muted);
-        font-size: 22px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background 0.2s ease;
-      }
-      .cert-modal-close:hover {
-        background: var(--tag-bg);
-        color: var(--tag-text);
-      }
-      .cert-modal-list {
-        padding: 16px 24px 24px;
-        overflow-y: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      .cert-list-item {
-        display: flex;
-        gap: 14px;
-        padding: 14px;
-        border-radius: 10px;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        transition: transform 0.15s ease, border-color 0.2s ease, background 0.3s ease;
-        text-decoration: none;
-        color: inherit;
-      }
-      .cert-list-item:hover {
-        transform: translateX(4px);
-        border-color: var(--accent);
-        text-decoration: none;
-        color: inherit;
-      }
-      .cert-list-icon {
-        flex-shrink: 0;
-        width: 40px;
-        height: 40px;
-        border-radius: 8px;
-        background: var(--tag-bg);
-        color: var(--tag-text);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 18px;
-      }
-      .cert-list-body { flex-grow: 1; min-width: 0; }
-      .cert-list-title {
-        font-weight: 700;
-        font-size: 0.92rem;
-        color: var(--heading);
-        line-height: 1.35;
-        margin-bottom: 4px;
-      }
-      .cert-list-meta {
-        font-size: 0.8rem;
-        color: var(--text-muted);
-      }
-      .cert-list-meta strong { color: var(--text); font-weight: 600; }
-      .cert-modal-footer {
-        padding: 16px 24px;
-        border-top: 1px solid var(--border);
-        background: var(--bg-alt);
-        text-align: center;
-      }
-      .cert-modal-footer .btn {
-        background: var(--accent);
-        color: #fff;
-        font-weight: 600;
-        padding: 10px 20px;
-      }
-      .cert-modal-footer .btn:hover { background: var(--accent-hover); }
-
-      /* CONTACT */
-      .contact-section { background: var(--bg-alt); transition: background 0.3s ease; }
-      .contact { text-align: center; }
-      .contact .btn { background: var(--accent); color: #fff; margin: 6px; }
-      .contact .btn:hover { background: var(--accent-hover); }
-      .contact .btn.secondary { background: #111827; }
-      .contact .btn.secondary:hover { background: #000; }
-      body.dark .contact .btn.secondary { background: #334155; }
-      body.dark .contact .btn.secondary:hover { background: #475569; }
-
-      /* FOOTER */
-      footer {
-        background: var(--footer-bg);
-        color: var(--footer-text);
-        text-align: center;
-        padding: 24px 0;
-        font-size: 0.9rem;
-        transition: background 0.3s ease;
-      }
-      footer .social-links { margin-top: 14px; }
-      footer .social-links a { background: rgba(255,255,255,0.08); }
-      footer .social-links a:hover { background: rgba(255,255,255,0.18); }
-
-      /* SCROLL ANIMATIONS */
-      .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
-      .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-      @media (max-width: 600px) {
-        header h1 { font-size: 1.8rem; }
-        header { padding: 60px 0 40px; }
-        section { padding: 40px 0; }
-        .profile-photo { width: 130px; height: 130px; }
-        .stat-number { font-size: 1.8rem; }
-        .theme-toggle { top: 12px; right: 12px; width: 40px; height: 40px; font-size: 18px; }
-        .lightbox { padding: 20px 10px; }
-        .lightbox-close { top: 10px; right: 10px; }
-        .cert-modal-content { max-height: 92vh; }
-        .cert-list-item { padding: 12px; }
-        .cert-list-icon { width: 36px; height: 36px; font-size: 16px; }
-      }
-    </style>
-  </head>
-  <body>
-
-    <!-- THEME TOGGLE -->
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
-
-    <!-- HEADER -->
-    <header>
-      <div class="container">
-        <img src="./assets/abhishek.jpeg" alt="Abhishek Panwar" class="profile-photo" />
-
-        <h1>Abhishek Panwar</h1>
-        <p class="tagline">Freelance Data Analyst — Power BI &amp; SQL</p>
-
-        <div class="available-badge">
-          <span class="pulse-dot"></span>
-          Available for freelance
-        </div>
-
-        <div>
-          <a href="#contact" class="btn">Hire Me</a>
-          <a href="#projects" class="btn outline">View Work</a>
-          <a href="./assets/Abhishek.pdf" download class="btn resume">📄 Download Resume</a>
-        </div>
-
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/abhishekpanwar91/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-          </a>
-          <a href="https://github.com/Abhipanwarai" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </header>
-
-    <!-- STATS BAR -->
-    <section class="stats-section fade-in">
-      <div class="container">
-        <div class="stats-grid">
-          <div class="stat-item">
-            <span class="stat-number" data-target="1" data-suffix="+">0</span>
-            <span class="stat-label">Year Experience</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number" data-target="15" data-suffix="+">0</span>
-            <span class="stat-label">Dashboards Built</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number" data-target="25" data-suffix="+">0</span>
-            <span class="stat-label">Projects Done</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number" data-target="10" data-suffix="+">0</span>
-            <span class="stat-label">Certifications</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="about fade-in">
-      <div class="container">
-        <h2>About Me</h2>
-        <p>I'm <strong>ABHISHEK</strong>, a Freelance Data Analyst helping businesses turn messy data into clear dashboards, automated reports, and actionable insights.</p>
-        <p>I work with <strong>Excel</strong>, <strong>Google Sheets</strong>, <strong>SQL</strong>, <strong>Python</strong>, <strong>Power BI</strong>, <strong>Tableau</strong>, <strong>Looker</strong>, <strong>Microsoft Fabric</strong>, and <strong>Databricks</strong> to help teams understand performance, spot trends, and make smarter decisions.</p>
-        <p>From data cleaning and SQL analysis to interactive Power BI and Tableau dashboards, I build practical reporting solutions that save time and improve decision-making.</p>
-      </div>
-    </section>
-
-    <!-- WHAT I DO -->
-    <section style="background:var(--bg-alt);" class="fade-in">
-      <div class="container">
-        <h2>What I Do</h2>
-        <div class="skills-grid">
-
-          <div class="skill-card">
-            <div class="skill-icon">🧹</div>
-            <h3>Data Cleaning &amp; Preparation</h3>
-            <p>I clean, organize, and structure raw business data so it becomes accurate, consistent, and ready for analysis — removing duplicates, fixing errors, standardizing formats, and preparing data from Excel, Google Sheets, SQL databases, and other sources.</p>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon">🗄️</div>
-            <h3>SQL &amp; Python Analysis</h3>
-            <p>I write SQL queries to extract, join, filter, and analyze data from databases, and use Python for deeper analysis, automation, and repeatable reporting workflows — uncovering trends, patterns, and answers hidden inside your business data.</p>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon">📊</div>
-            <h3>Power BI, Tableau &amp; Looker Dashboards</h3>
-            <p>I design interactive dashboards that make it easy to track sales, operations, marketing, finance, and other key business metrics. Instead of static reports, you get a clear visual view of what's happening and what needs attention.</p>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon">📈</div>
-            <h3>Excel &amp; Google Sheets Reporting</h3>
-            <p>I build advanced Excel and Google Sheets reports, trackers, and automated templates — including dynamic dashboards, formulas, pivot tables, charts, and report automation for teams that need simple, practical reporting.</p>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon">⚙️</div>
-            <h3>Automated Reports &amp; Analytics Support</h3>
-            <p>I reduce manual reporting work by creating automated or semi-automated reporting solutions, and provide ongoing analytics support for businesses that need regular dashboards, monthly reports, or help understanding their data.</p>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon">🏗️</div>
-            <h3>Modern Data Platforms</h3>
-            <p>I work with tools like Microsoft Fabric and Databricks to support scalable data analysis and reporting workflows — ideal for businesses ready to move beyond basic spreadsheets and build a more structured analytics setup.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="fade-in">
-      <div class="container">
-        <h2>Selected Projects</h2>
-        <div class="projects-grid">
-
-          <div class="project-card">
-            <div class="project-image" data-lightbox="./assets/customer-sales-dashboard.png">
-              <img src="./assets/customer-sales-dashboard.png" alt="Customer Sales Analysis Power BI dashboard" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <h3>Customer Sales Analysis Combo</h3>
-              <p>Analyzing customer purchasing behavior using SQL Server and visualizing insights through an interactive Power BI dashboard.</p>
-              <div class="project-tags">
-                <span class="tag">SQL Server</span>
-                <span class="tag">Power BI</span>
-                <span class="tag">Customer Analytics</span>
-              </div>
-              <a class="project-link" href="https://github.com/abhipanwarai/Customer_sales_Analysis_combo" target="_blank" rel="noopener">
-                <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                View on GitHub →
-              </a>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-image" data-lightbox="./assets/credit-card-dashboard.png">
-              <img src="./assets/credit-card-dashboard.png" alt="Credit Card Customer Analysis Power BI dashboard" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <h3>Credit Card Customer Analysis</h3>
-              <p>Analyzing credit card customer behavior and transaction patterns using interactive Power BI dashboards.</p>
-              <div class="project-tags">
-                <span class="tag">Power BI</span>
-                <span class="tag">DAX</span>
-                <span class="tag">Financial Analytics</span>
-              </div>
-              <a class="project-link" href="https://github.com/abhipanwarai/Credit_Customer_Card_Analysis_project" target="_blank" rel="noopener">
-                <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                View on GitHub →
-              </a>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-image" data-lightbox="./assets/online-retail-dashboard.png">
-              <img src="./assets/online-retail-dashboard.png" alt="Online Retail Sales dashboard" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <h3>Online Retail Sales Analysis</h3>
-              <p>Comprehensive sales performance analysis using Python and Power BI — covering revenue trends, customer activity, product performance, and geographic insights between April and June 2022. Transforms raw sales data into actionable business insights through data cleaning, KPI tracking, and interactive dashboards.</p>
-              <div class="project-tags">
-                <span class="tag">Python</span>
-                <span class="tag">Power BI</span>
-                <span class="tag">Retail Analytics</span>
-              </div>
-              <a class="project-link" href="https://github.com/abhipanwarai/Online_retail_sales" target="_blank" rel="noopener">
-                <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                View on GitHub →
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- GITHUB REPOS -->
-    <section class="github-section fade-in">
-      <div class="container">
-        <h2>More on GitHub</h2>
-        <div id="reposContainer" class="repos-grid">
-          <div class="repos-loading">Loading repositories…</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CERTIFICATIONS -->
-    <section class="fade-in">
-      <div class="container">
-        <h2>Certifications</h2>
-        <div class="certs-grid">
-
-          <a class="cert-card" href="https://www.jobaajlearnings.com/certificate?file=certificate-404805-84-0.jpeg" target="_blank" rel="noopener">
-            <div class="cert-badge">📊</div>
-            <div class="cert-title">Microsoft Power BI — Beginner to Advanced</div>
-            <div class="cert-issuer"><strong>Jobaaj Learnings</strong></div>
-            <div class="cert-footer">
-              <span class="cert-year">2025</span>
-              <span class="cert-verify">Verify →</span>
-            </div>
-          </a>
-
-          <a class="cert-card" href="https://www.jobaajlearnings.com/certificate?file=certificate-404805-59-0.jpeg" target="_blank" rel="noopener">
-            <div class="cert-badge">🗄️</div>
-            <div class="cert-title">Zero to Hero in SQL</div>
-            <div class="cert-issuer"><strong>Jobaaj Learnings</strong></div>
-            <div class="cert-footer">
-              <span class="cert-year">2025</span>
-              <span class="cert-verify">Verify →</span>
-            </div>
-          </a>
-
-          <a class="cert-card" href="https://www.jobaajlearnings.com/certificate?file=certificate-404805-89-0.jpeg" target="_blank" rel="noopener">
-            <div class="cert-badge">📈</div>
-            <div class="cert-title">Microsoft Excel — Complete Mastery</div>
-            <div class="cert-issuer"><strong>Jobaaj Learnings</strong></div>
-            <div class="cert-footer">
-              <span class="cert-year">2025</span>
-              <span class="cert-verify">Verify →</span>
-            </div>
-          </a>
-
-          <a class="cert-card" href="https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/MyXvBcppsW2FkNYCX_ifobHAoMjQs9s6bKS_yXyaZx9Hne9XHQtDE_1768395713712_completion_certificate.pdf" target="_blank" rel="noopener">
-            <div class="cert-badge">🏢</div>
-            <div class="cert-title">Tata — Data Visualisation: Empowering Business with Effective Insights</div>
-            <div class="cert-issuer"><strong>Forage</strong></div>
-            <div class="cert-footer">
-              <span class="cert-year">2026</span>
-              <span class="cert-verify">Verify →</span>
-            </div>
-          </a>
-
-          <a class="cert-card" href="https://www.theforage.com/completion-certificates/SKZxezskWgmFjRvj9/Tcz8gTtprzAS4xSoK_SKZxezskWgmFjRvj9_yXyaZx9Hne9XHQtDE_1768757313582_completion_certificate.pdf" target="_blank" rel="noopener">
-            <div class="cert-badge">🧪</div>
-            <div class="cert-title">BCG — Data Science Job Simulation</div>
-            <div class="cert-issuer"><strong>Forage</strong></div>
-            <div class="cert-footer">
-              <span class="cert-year">2026</span>
-              <span class="cert-verify">Verify →</span>
-            </div>
-          </a>
-
-          <a class="cert-card" href="https://www.jobaajlearnings.com/certificate?file=certificate-404805-100-0.jpeg" target="_blank" rel="noopener">
-            <div class="cert-badge">🎯</div>
-            <div class="cert-title">Tableau — Beginner to Advanced</div>
-            <div class="cert-issuer"><strong>Jobaaj Learnings</strong></div>
-            <div class="cert-footer">
-              <span class="cert-year">2026</span>
-              <span class="cert-verify">Verify →</span>
-            </div>
-          </a>
-
-        </div>
-        <div class="cert-cta-wrapper">
-          <button class="btn" id="viewAllCertsBtn" type="button">View All 10 Certifications →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- CERTIFICATIONS MODAL -->
-    <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
-      <div class="cert-modal-content" onclick="event.stopPropagation()">
-        <div class="cert-modal-header">
-          <h3 id="certModalTitle">All Certifications</h3>
-          <button class="cert-modal-close" id="certModalClose" aria-label="Close">✕</button>
-        </div>
-        <div class="cert-modal-list">
-
-          <a class="cert-list-item" href="https://www.jobaajlearnings.com/certificate?file=certificate-404805-84-0.jpeg" target="_blank" rel="noopener">
-            <span class="cert-list-icon">📊</span>
-            <div class="cert-list-body">
-              <div class="cert-list-title">Microsoft Power BI — Beginner to Advanced</div>
-              <div class="cert-list-meta"><strong>Jobaaj Learnings</strong> · 2025</div>
-            </div>
-          </a>
-
-          <a class="cert-list-item" href="https://www.jobaajlearnings.com/certificate?file=certificate-404805-112-0.jpeg" target="_blank" rel="noopener">
-            <span class="cert-list-icon">🤖</span>
-            <div class="cert-list-body">
-              <div class="cert-list-title">Generative AI: Build Anything From Scratch</div>
-              <div class="cert-list-meta"><strong>Jobaaj Learnings</strong> · 2026</div>
-            </div>
-          </a>
-
-          <a class="cert-list-item" href="https://www.jobaajlearnings.com/certificate?file=certificate-404805-50-0.jpeg" target="_blank" rel="noopener">
-            <span class="cert-list-icon">🐍</span>
-            <div class="cert-list-body">
-              <div class="cert-list-title">Data Analytics with NumPy, Pandas and Matplotlib</div>
-              <div class="cert-list-meta"><strong>Jobaaj Learnings</strong> · 2026</div>
-            </div>
-          </a>
-
-          <a class="cert-list-item" href="https://www.jobaajlearnings.com/certificate?file=certificate-404805-59-0.jpeg" target="_blank" rel="noopener">
-            <span class="cert-list-icon">🗄️</span>
-            <div class="cert-list-body">
-              <div class="cert-list-title">Zero to Hero in SQL</div>
-              <div class="cert-list-meta"><strong>Jobaaj Learnings</strong> · 2025</div>
-            </div>
-          </a>
-
-          <a class="cert-list-item" href="https://www.jobaajlearnings.com/certificate?file=certificate-404805-89-0.jpeg" target="_blank" rel="noopener">
-            <span class="cert-list-icon">📈</span>
-            <div class="cert-list-body">
-              <div class="cert-list-title">Microsoft Excel — Complete Mastery</div>
-              <div class="cert-list-meta"><strong>Jobaaj Learnings</strong> · 2025</div>
-            </div>
-          </a>
-
-          <a class="cert-list-item" href="https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/MyXvBcppsW2FkNYCX_ifobHAoMjQs9s6bKS_yXyaZx9Hne9XHQtDE_1768395713712_completion_certificate.pdf" target="_blank" rel="noopener">
-            <span class="cert-list-icon">🏢</span>
-            <div class="cert-list-body">
-              <div class="cert-list-title">Tata — Data Visualisation: Empowering Business with Effective Insights</div>
-              <div class="cert-list-meta"><strong>Forage</strong> · 2026</div>
-            </div>
-          </a>
-
-          <a class="cert-list-item" href="https://www.theforage.com/completion-certificates/SKZxezskWgmFjRvj9/Tcz8gTtprzAS4xSoK_SKZxezskWgmFjRvj9_yXyaZx9Hne9XHQtDE_1768757313582_completion_certificate.pdf" target="_blank" rel="noopener">
-            <span class="cert-list-icon">🧪</span>
-            <div class="cert-list-body">
-              <div class="cert-list-title">BCG — Data Science Job Simulation</div>
-              <div class="cert-list-meta"><strong>Forage</strong> · 2026</div>
-            </div>
-          </a>
-
-          <a class="cert-list-item" href="https://www.jobaajlearnings.com/certificate?file=certificate-404805-92-0.jpeg" target="_blank" rel="noopener">
-            <span class="cert-list-icon">📋</span>
-            <div class="cert-list-body">
-              <div class="cert-list-title">Product Management</div>
-              <div class="cert-list-meta"><strong>Jobaaj Learnings</strong> · 2025</div>
-            </div>
-          </a>
-
-          <a class="cert-list-item" href="https://www.jobaajlearnings.com/certificate?file=certificate-404805-97-0.jpeg" target="_blank" rel="noopener">
-            <span class="cert-list-icon">📉</span>
-            <div class="cert-list-body">
-              <div class="cert-list-title">How to Build Dashboard Using Looker Studio</div>
-              <div class="cert-list-meta"><strong>Jobaaj Learnings</strong> · 2025</div>
-            </div>
-          </a>
-
-          <a class="cert-list-item" href="https://www.jobaajlearnings.com/certificate?file=certificate-404805-100-0.jpeg" target="_blank" rel="noopener">
-            <span class="cert-list-icon">🎯</span>
-            <div class="cert-list-body">
-              <div class="cert-list-title">Tableau — Beginner to Advanced</div>
-              <div class="cert-list-meta"><strong>Jobaaj Learnings</strong> · 2026</div>
-            </div>
-          </a>
-
-        </div>
-        <div class="cert-modal-footer">
-          <a href="https://www.linkedin.com/in/abhishekpanwar91/details/certifications/" target="_blank" rel="noopener" class="btn">View on LinkedIn →</a>
-        </div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abhishek Panwar | Data Analyst</title>
+<meta name="description" content="Abhishek Panwar is a Data Analyst who turns messy data into Power BI dashboards, reliable Excel reports and SQL insights.">
+<meta property="og:title" content="Abhishek Panwar | Data Analyst">
+<meta property="og:description" content="Turning messy data into clear Power BI dashboards and SQL insights.">
+<meta property="og:image" content="./assets/abhishek.jpg">
+<meta property="og:type" content="website">
+<script>document.documentElement.className='js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--c:#F4F1EA;--s:#FBF9F4;--i:#17150F;--m:#6B655A;--a:#D63A1F;--ai:#fff;--l:rgba(23,21,15,.14);--d:"Instrument Serif",Georgia,serif;--t:"Inter Tight",system-ui,sans-serif;--g:clamp(1.25rem,5vw,4rem)}
+[data-theme=dark]{--c:#12110E;--s:#1B1915;--i:#F3EFE5;--m:#A39C8E;--a:#FF6B4A;--ai:#15110F;--l:rgba(243,239,229,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--c);color:var(--i);font:400 1.0625rem/1.6 var(--t);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+h1,h2,h3{font-family:var(--d);font-weight:400;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(3rem,8.5vw,6.8rem);line-height:.94}
+h2{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1}
+h3{font-size:1.55rem;line-height:1.1}
+p{margin:0}.m{color:var(--m)}
+.w{max-width:1180px;margin:0 auto;padding:0 var(--g)}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem var(--g);background:color-mix(in srgb,var(--c) 85%,transparent);backdrop-filter:blur(10px)}
+.top b{font:400 1.4rem var(--d)}.top nav{display:flex;align-items:center;gap:1.4rem;font-weight:500;font-size:.95rem}
+.top nav a{text-decoration:none;color:var(--m)}.top nav a:hover{color:var(--i)}
+button{font:inherit;color:inherit;cursor:pointer}
+.tg{border:1px solid var(--l);background:none;border-radius:99px;padding:.3rem .85rem;font-size:.85rem}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:99px;border:1.5px solid var(--i);text-decoration:none;font-weight:600;transition:transform .25s,background-color .25s}
+.btn:hover{transform:translateY(-2px)}.btn.p{background:var(--a);border-color:var(--a);color:var(--ai)}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.15fr 1fr;gap:3rem;align-items:center;padding:7rem 0 4rem}
+.badge{display:inline-flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:500;margin-bottom:1.5rem}
+.badge img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.badge i{width:8px;height:8px;border-radius:50%;background:#2FA866;animation:pl 2s infinite}
+@keyframes pl{50%{opacity:.35}}
+.hero .lead{max-width:46ch;margin:1.6rem 0 2rem;color:var(--m);font-size:1.15rem}
+.hero h1 em{font-style:italic;color:var(--a)}
+.play{height:min(52vh,420px);display:flex;align-items:flex-end;gap:5px;touch-action:pan-y;border-bottom:1.5px solid var(--i)}
+.play i{flex:1;height:100%;background:var(--i);border-radius:4px 4px 0 0;transform:scaleY(.3);transform-origin:bottom;will-change:transform}
+.play i.hot{background:var(--a)}
+.hint{margin-top:.8rem;font-size:.85rem;color:var(--m)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--l)}
+.stats div{padding:2rem 1rem;text-align:center}.stats b{display:block;font:400 clamp(2.4rem,5vw,3.6rem)/1 var(--d)}.stats span{color:var(--m);font-size:.9rem}
+section.s{padding:clamp(4.5rem,10vw,8rem) 0}
+.head{max-width:34ch;margin-bottom:3rem}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}.tools li{list-style:none;border:1px solid var(--l);border-radius:99px;padding:.3rem .9rem;font-size:.9rem}
+ul.tools{padding:0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.about p+p{margin-top:1rem}
+.build{height:380vh;position:relative}
+.stick{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding-top:3.5rem}
+.bg{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center;width:100%}
+.steps{list-style:none;padding:0;margin:1.5rem 0;display:flex;gap:1.2rem;flex-wrap:wrap;font-weight:600}
+.steps li{color:var(--m);padding-bottom:.3rem;border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
+.steps li.on{color:var(--i);border-color:var(--a)}
+.cap{min-height:3.2em;color:var(--m)}
+.dash{position:relative;background:var(--s);border:1px solid var(--l);border-radius:20px;padding:1.4rem;min-height:370px;box-shadow:0 18px 40px -18px rgba(23,21,15,.28);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s}
+.raw{position:absolute;inset:1.4rem;width:calc(100% - 2.8rem);border-collapse:collapse;font:.85rem ui-monospace,Menlo,monospace;transition:opacity .4s}
+.raw td{padding:.6rem .4rem;border-bottom:1px dashed var(--l)}.raw .x{text-decoration:underline wavy var(--a)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.kpis div{border:1px solid var(--l);border-radius:12px;padding:.8rem}.kpis span{font-size:.8rem;color:var(--m)}.kpis b{display:block;font:400 2rem/1.1 var(--d)}
+.ch{display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-top:1rem;align-items:end}
+.ch svg{width:100%;height:150px;overflow:visible}
+.ch path{fill:none;stroke:var(--i);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--l,0))}
+.mb{display:flex;align-items:flex-end;gap:4px;height:150px}
+.mb i{flex:1;height:calc(var(--h)*1%);background:var(--a);border-radius:3px 3px 0 0;transform-origin:bottom;transform:scaleY(min(1,max(0,calc(var(--b,0)*10 - var(--n)))))}
+.ins{margin-top:1rem;padding:.8rem 1rem;border-radius:12px;background:var(--i);color:var(--c);font-weight:500;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.kpis,.ch{opacity:0;transition:opacity .4s}
+.build:not([data-s="0"]) .kpis,.build:not([data-s="0"]) .ch{opacity:1}
+.build:not([data-s="0"]) .raw{opacity:0}
+.build[data-s="3"] .ins{opacity:1;transform:none}
+.note{font-size:.78rem;color:var(--m);margin-top:.8rem}
+.svc{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--l)}
+.svc article{padding:2rem 2rem 2rem 0;border-bottom:1px solid var(--l);transition:transform .3s}
+.svc article:hover{transform:translateX(8px)}.svc h3{margin-bottom:.6rem}.svc p{color:var(--m);max-width:44ch}
+.proj{display:grid;gap:4rem}
+.card{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center}
+.card:nth-child(even) .shot{order:2}
+.shot{border:1px solid var(--l);border-radius:16px;padding:0;overflow:hidden;background:var(--s);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s}
+.shot img{display:block;width:100%;height:auto}
+.card .tags{margin:.9rem 0 1.4rem;font-size:.9rem;color:var(--m)}.card p{max-width:44ch}
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.repo{border:1px solid var(--l);border-radius:14px;padding:1.2rem;text-decoration:none;background:var(--s);display:flex;flex-direction:column;gap:.5rem;transition:transform .25s}
+.repo:hover{transform:translateY(-4px)}.repo b{font-weight:600}.repo span{font-size:.88rem;color:var(--m)}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;padding:0;list-style:none;margin:0}
+.cert{display:flex;flex-direction:column;gap:.3rem;height:100%;border:1px solid var(--l);border-radius:14px;padding:1.2rem;text-decoration:none;transition:border-color .25s}
+.cert:hover{border-color:var(--a)}.cert span{font-size:.88rem;color:var(--m)}.cert em{font-style:normal;font-size:.88rem;font-weight:600}
+dialog{border:1px solid var(--l);border-radius:18px;background:var(--c);color:var(--i);max-width:min(900px,92vw);max-height:88vh;padding:1.5rem}
+dialog::backdrop{background:rgba(10,9,6,.7)}
+dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
+.cl{float:right}
+.contact{text-align:center;padding:clamp(5rem,12vw,10rem) 0}
+.contact h2{font-size:clamp(2.6rem,7vw,5.6rem);max-width:16ch;margin:0 auto 1.4rem}.contact .row{justify-content:center;margin-top:2rem}
+footer{border-top:1px solid var(--l);padding:1.8rem 0;font-size:.9rem;color:var(--m)}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
+@media(max-width:860px){.hero,.about,.bg,.card,.svc,.ch{grid-template-columns:1fr}.hero{padding-top:6rem;min-height:auto}.stats{grid-template-columns:1fr 1fr}.top nav a:not(.keep){display:none}.build{height:340vh}.card:nth-child(even) .shot{order:0}.dash{min-height:340px}.svc article{padding-right:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.build{height:auto}.stick{position:static;height:auto;padding:4rem 0}.dash,.shot{transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><b>Abhishek Panwar</b><nav><a href="#build">Process</a><a href="#work">Work</a><a href="#certs">Certificates</a><a class="keep" href="#contact">Contact</a><button class="tg" id="tg" type="button" aria-label="Toggle dark mode">Dark</button></nav></div>
+
+<main>
+<div class="w hero">
+  <div>
+    <div class="badge"><img src="./assets/abhishek.jpg" alt="Abhishek Panwar"><i></i>Available for freelance</div>
+    <h1>Messy data in. <em>Clear value</em> out.</h1>
+    <p class="lead">I’m Abhishek, a Data Analyst. I turn raw spreadsheets and databases into Power BI dashboards, SQL insights and Excel reports your business can act on.</p>
+    <div class="row"><a class="btn p" href="#contact">Get value from your data</a><a class="btn" href="#work">View work</a><a class="btn" href="./assets/Abhishek.pdf" download>Download resume</a></div>
+    <div class="row m" style="margin-top:1.4rem;font-size:.95rem"><a href="https://www.linkedin.com/in/AbhishekPanwar" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Abhipanwarai" target="_blank" rel="noopener">GitHub ↗</a></div>
+  </div>
+  <div><div class="play" id="play" aria-hidden="true"></div><p class="hint">Move your cursor across the chart. The data follows.</p></div>
+</div>
+
+<div class="stats rv" id="stats"><div><b data-n="1">0</b><span>Year experience</span></div><div><b data-n="5">0</b><span>Dashboards built</span></div><div><b data-n="10">0</b><span>Projects done</span></div><div><b data-n="2">0</b><span>Certifications</span></div></div>
+
+<section class="build" id="build" data-s="0" aria-label="How raw data becomes a dashboard">
+ <div class="stick"><div class="w bg">
+  <div>
+    <h2>Watch raw data become a decision.</h2>
+    <ol class="steps"><li class="on">Clean</li><li>Model</li><li>Visualise</li><li>Decide</li></ol>
+    <p class="cap" id="cap">Raw exports arrive with duplicates, blanks and mixed formats.</p>
+  </div>
+  <div>
+   <div class="dash" data-tilt>
+    <table class="raw" aria-hidden="true"><tr><td>12/03/24</td><td class="x">delhi </td><td>1,200</td></tr><tr><td>2024-03-12</td><td>Delhi</td><td class="x">1200</td></tr><tr><td>Mar 12</td><td class="x">DELHI</td><td class="x">N/A</td></tr><tr><td>12/03/24</td><td class="x">delhi </td><td>1,200</td></tr><tr><td></td><td>Mumbai</td><td class="x">#REF!</td></tr></table>
+    <div class="kpis"><div><span>Revenue</span><b class="kv" data-v="184" data-u="k">0k</b></div><div><span>Orders</span><b class="kv" data-v="4.2" data-u="k">0k</b></div><div><span>Retention</span><b class="kv" data-v="92" data-u="%">0%</b></div></div>
+    <div class="ch"><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 80L30 70L60 74L90 50L120 58L150 38L180 44L210 26L240 32L270 14L300 18"/></svg>
+    <div class="mb" aria-hidden="true" id="mb"></div></div>
+    <div class="ins">Insight: weekends drive growth. Plan stock and staff for them.</div>
+   </div>
+   <p class="note">Sample data, for illustration only.</p>
+  </div>
+ </div></div>
+</section>
+
+<section class="s"><div class="w about">
+  <h2 class="rv">What a good analyst actually changes.</h2>
+  <div class="rv"><p>I help teams understand performance, spot trends and make smarter decisions. From data cleaning and SQL analysis to interactive Power BI and Tableau dashboards, I build practical reporting that saves time.</p>
+  <p><strong>Skills:</strong></p>
+  <ul class="tools"><li>SQL</li><li>Python</li><li>Advanced MS Excel</li><li>Power BI</li><li>Tableau</li><li>Microsoft Fabric</li><li>Databricks</li><li>Exploratory Data Analysis (EDA)</li></ul></div>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="w">
+  <h2 class="head rv">Experience</h2>
+  <div class="svc">
+    <article class="rv">
+      <h3>MIS Analyst</h3>
+      <p><strong>Analog Powertech Engineering</strong> | June 2026 – Present</p>
+      <p style="margin-top:0.5rem; font-size:0.95rem;">Processed and standardized a dataset of over 1500 to 2000 rows from multiple regions to support weekly analytics. Visualized large-scale sales data, tracking Technician per site experience and unit sales to provide stakeholders with real-time performance snapshots.</p>
+    </article>
+    <article class="rv">
+      <h3>Data Analyst Intern</h3>
+      <p><strong>Jobaaj Learnings</strong> | Jan 2026 – May 2026</p>
+      <p style="margin-top:0.5rem; font-size:0.95rem;">Developed and maintained Power BI dashboards to visualize revenue trends, customer mix, and monthly performance. Collaborated with analysts and senior managers to define and validate 6 KPIs, improving report reliability and strategic alignment.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="s" id="work"><div class="w">
+  <h2 class="head rv">Selected projects</h2>
+  <div class="proj">
+    
+    <!-- Project 1 -->
+    <div class="card rv">
+      <div class="shot"><img src="./assets/dashboard1.png" alt="E-Commerce Sales Analysis"></div>
+      <div>
+        <h3>E-Commerce Sales Analysis</h3>
+        <div class="tags">Power BI | Data Visualization</div>
+        <p>Analyzed $72M in revenue across 129K orders. Built interactive dashboards tracking cancellation rates, courier status, and revenue by state/city to identify top-performing regions and fulfillment issues.</p>
       </div>
     </div>
 
-    <!-- CONTACT -->
-    <section id="contact" class="contact-section fade-in">
-      <div class="container contact">
-        <h2>Let's Work Together</h2>
-        <p style="margin-bottom:20px; color:var(--text-muted);">Have a data problem you'd like solved? Let's talk.</p>
-        <a href="mailto:factabhi123@gmail.com" class="btn">Email Me</a>
-        <a href="https://www.linkedin.com/in/abhishekpanwar91/" target="_blank" rel="noopener" class="btn secondary">Connect on LinkedIn</a>
+    <!-- Project 2 -->
+    <div class="card rv">
+      <div class="shot"><img src="./assets/dashboard2.png" alt="Credit Card Customer Report"></div>
+      <div>
+        <h3>Credit Card Customer Report</h3>
+        <div class="tags">Power BI | Financial Analysis</div>
+        <p>Developed a comprehensive report for $10.98M in revenue and 10K+ customers. Visualized revenue by card category, income groups, and monthly trends to track delinquency rates and customer behavior.</p>
       </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-      <div class="container">
-        © <span id="year"></span> Abhishek Panwar — All rights reserved.
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/abhishekpanwar91/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-          </a>
-          <a href="https://github.com/Abhipanwarai" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </footer>
-
-    <!-- LIGHTBOX -->
-    <div class="lightbox" id="lightbox">
-      <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
-      <img src="" alt="Enlarged dashboard preview" id="lightboxImage" />
     </div>
 
-    <script>
-      /* YEAR */
-      document.getElementById('year').textContent = new Date().getFullYear();
+    <!-- Project 3 -->
+    <div class="card rv">
+      <div class="shot"><img src="./assets/dashboard3.png" alt="Customer Sales Analysis"></div>
+      <div>
+        <h3>Customer Sales Analysis</h3>
+        <div class="tags">Power BI | Retail Analytics</div>
+        <p>Created a dashboard to track $59.76 average purchase value across 3.90K customers. Analyzed sales by age group, category, and subscription status to identify key demographics and product performance.</p>
+      </div>
+    </div>
 
-      /* DARK MODE */
-      const themeToggle = document.getElementById('themeToggle');
-      const body = document.body;
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'dark') {
-        body.classList.add('dark');
-        themeToggle.textContent = '☀️';
-      }
-      themeToggle.addEventListener('click', () => {
-        body.classList.toggle('dark');
-        const isDark = body.classList.contains('dark');
-        themeToggle.textContent = isDark ? '☀️' : '🌙';
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      });
+    <!-- Project 4 (Text based from Resume) -->
+    <div class="card rv">
+      <div class="shot" style="display:flex;align-items:center;justify-content:center;background:#f0f0f0;color:#333;min-height:250px;">
+        <h2 style="font-family:monospace;">SQL Analysis</h2>
+      </div>
+      <div>
+        <h3>Sales E-Commerce Data Analysis — SQL</h3>
+        <div class="tags">SQL | Data Modeling</div>
+        <p>Joined 7 relational tables using optimized SQL, managing a dataset of 100,000+ records. Utilized CTEs and Window Functions to build a comprehensive data analysis framework, identifying top 3 annual spenders and tracking customer retention trends.</p>
+      </div>
+    </div>
 
-      /* FADE-IN ON SCROLL */
-      const fadeElements = document.querySelectorAll('.fade-in');
-      const fadeObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-      }, { threshold: 0.1 });
-      fadeElements.forEach(el => fadeObserver.observe(el));
+    <!-- Project 5 (Text based from Resume) -->
+    <div class="card rv">
+      <div class="shot" style="display:flex;align-items:center;justify-content:center;background:#f0f0f0;color:#333;min-height:250px;">
+        <h2 style="font-family:monospace;">Blinkit</h2>
+      </div>
+      <div>
+        <h3>Blinkit Sales Analysis — Power BI</h3>
+        <div class="tags">Power BI | Retail Analytics</div>
+        <p>Analyzed $1.2M in sales and 8,500+ orders. Built 10 measures and KPIs to track regional sales, return trends, and product performance. Designed multipage dashboards with slicers and filters for deep-dive analysis.</p>
+      </div>
+    </div>
 
-      /* STAT COUNTERS */
-      const statNumbers = document.querySelectorAll('.stat-number');
-      const statsObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const el = entry.target;
-            const target = parseInt(el.getAttribute('data-target'));
-            const suffix = el.getAttribute('data-suffix') || '';
-            let current = 0;
-            const duration = 1500;
-            const stepTime = Math.max(duration / target, 40);
-            const increment = Math.ceil(target / (duration / stepTime));
-            const timer = setInterval(() => {
-              current += increment;
-              if (current >= target) {
-                current = target;
-                clearInterval(timer);
-              }
-              el.textContent = current + suffix;
-            }, stepTime);
-            statsObserver.unobserve(el);
-          }
-        });
-      }, { threshold: 0.5 });
-      statNumbers.forEach(el => statsObserver.observe(el));
+  </div>
+</div></section>
 
-      /* LIGHTBOX */
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImage = document.getElementById('lightboxImage');
-      const lightboxClose = document.getElementById('lightboxClose');
+<section class="s" id="certs"><div class="w">
+  <h2 class="head rv">Certifications & Education</h2>
+  <ul class="certs">
+    <li class="cert rv">
+      <em>Data Visualisation: Empowering Business with Effective Insights</em>
+      <span>Theforage.com</span>
+      <span>2026</span>
+    </li>
+    <li class="cert rv">
+      <em>Data & Business Analytics Specialisation Nano Degree Program</em>
+      <span>Jobaaj Learnings</span>
+      <span>2025</span>
+    </li>
+    <li class="cert rv">
+      <em>Bachelor of Computer Applications (BCA)</em>
+      <span>Vishisht School of Management, Indore</span>
+      <span>Graduated: 2026 | CGPA: 7.8 / 10</span>
+    </li>
+  </ul>
+</div></section>
 
-      document.querySelectorAll('.project-image').forEach(container => {
-        container.addEventListener('click', () => {
-          const src = container.getAttribute('data-lightbox');
-          if (src) {
-            lightboxImage.src = src;
-            lightbox.classList.add('open');
-            document.body.style.overflow = 'hidden';
-          }
-        });
-      });
+<section class="s contact" id="contact"><div class="w">
+  <h2 class="rv">Let's make your data make sense.</h2>
+  <p class="m rv" style="font-size:1.1rem;max-width:40ch;margin:0 auto">Available for freelance projects, data cleaning, and dashboard building.</p>
+  <div class="row rv">
+    <a class="btn p" href="mailto:factabhi123@gmail.com">factabhi123@gmail.com</a>
+    <a class="btn" href="tel:+919329568081">+91-9329568081</a>
+  </div>
+</div></section>
+</main>
 
-      function closeLightbox() {
-        lightbox.classList.remove('open');
-        document.body.style.overflow = '';
-        setTimeout(() => { lightboxImage.src = ''; }, 200);
-      }
+<footer><div class="w"><span>© <span id="y"></span> Abhishek Panwar</span><span>Data Analyst</span></div></footer>
 
-      lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
-      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
-      });
+<script>
+// Theme toggle
+const tg = document.getElementById('tg');
+tg.addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  tg.textContent = isDark ? 'Dark' : 'Light';
+});
 
-      /* CERTIFICATIONS MODAL */
-      const certModal = document.getElementById('certModal');
-      const viewAllCertsBtn = document.getElementById('viewAllCertsBtn');
-      const certModalClose = document.getElementById('certModalClose');
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-      viewAllCertsBtn.addEventListener('click', () => {
-        certModal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      });
-
-      function closeCertModal() {
-        certModal.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-
-      certModalClose.addEventListener('click', closeCertModal);
-      certModal.addEventListener('click', (e) => { if (e.target === certModal) closeCertModal(); });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && certModal.classList.contains('open')) closeCertModal();
-      });
-
-      /* GITHUB REPOS */
-      const GITHUB_USERNAME = 'Abhipanwarai';
-      const EXCLUDED_REPOS = ['abhipanwarai.github.io'];
-      const reposContainer = document.getElementById('reposContainer');
-
-      const LANG_COLORS = {
-        JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5',
-        HTML: '#e34c26', CSS: '#563d7c', Jupyter: '#DA5B0B',
-        'Jupyter Notebook': '#DA5B0B', R: '#198CE7', Java: '#b07219',
-        'C++': '#f34b7d', C: '#555555', 'C#': '#178600', Go: '#00ADD8',
-        Rust: '#dea584', Ruby: '#701516', PHP: '#4F5D95', Shell: '#89e051',
-        Vue: '#41b883', Svelte: '#ff3e00', Dart: '#00B4AB', Kotlin: '#A97BFF',
-        Swift: '#F05138', SQL: '#e38c00', PowerShell: '#012456'
+// Stats counter
+const statsEl = document.getElementById('stats');
+const counters = document.querySelectorAll('.stats b');
+const statIO = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    counters.forEach(c => {
+      const target = +c.getAttribute('data-n');
+      let count = 0;
+      const inc = target / 30;
+      const update = () => {
+        count += inc;
+        if (count < target) { c.innerText = Math.ceil(count); requestAnimationFrame(update); }
+        else { c.innerText = target; }
       };
+      update();
+    });
+    statIO.disconnect();
+  }
+}, { threshold: 0.5 });
+if(statsEl) statIO.observe(statsEl);
 
-      function escapeHtml(str) {
-        if (!str) return '';
-        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-      }
+// Footer year
+document.getElementById('y').innerText = new Date().getFullYear();
 
-      function timeAgo(dateStr) {
-        const diff = Date.now() - new Date(dateStr).getTime();
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        if (days < 1) return 'today';
-        if (days === 1) return 'yesterday';
-        if (days < 30) return days + ' days ago';
-        const months = Math.floor(days / 30);
-        if (months < 12) return months + (months === 1 ? ' month ago' : ' months ago');
-        const years = Math.floor(months / 12);
-        return years + (years === 1 ? ' year ago' : ' years ago');
-      }
+// Play chart visual
+const play = document.getElementById('play');
+if(play) {
+  for(let i=0; i<25; i++) {
+    const bar = document.createElement('i');
+    bar.style.height = `${Math.random() * 80 + 20}%`;
+    if(i%4===0) bar.classList.add('hot');
+    play.appendChild(bar);
+  }
+}
 
-      async function loadRepos() {
-        try {
-          const res = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`);
-          if (!res.ok) throw new Error('GitHub API error ' + res.status);
-          const repos = await res.json();
-
-          const excluded = EXCLUDED_REPOS.map(n => n.toLowerCase());
-          const filtered = repos
-            .filter(r => !r.fork && !r.archived)
-            .filter(r => !excluded.includes(r.name.toLowerCase()))
-            .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
-            .slice(0, 6);
-
-          if (!filtered.length) {
-            reposContainer.innerHTML = '<div class="repos-loading">No public repositories found.</div>';
-            return;
-          }
-
-          reposContainer.innerHTML = filtered.map(repo => {
-            const lang = repo.language;
-            const color = (lang && LANG_COLORS[lang]) || '#8b949e';
-            const langHtml = lang ? `<span class="repo-lang"><span class="lang-dot" style="background:${color}"></span>${escapeHtml(lang)}</span>` : '';
-
-            return `
-              <div class="repo-card">
-                <div class="repo-header">
-                  <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/>
-                  </svg>
-                  <a class="repo-name" href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener">${escapeHtml(repo.name)}</a>
-                </div>
-                <div class="repo-meta">
-                  ${langHtml}
-                  <span class="repo-meta-item">
-                    <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                      <path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/>
-                    </svg>
-                    ${repo.stargazers_count}
-                  </span>
-                  <span class="repo-meta-item">
-                    <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                      <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75v-.878a2.25 2.25 0 111.5 0v.878a2.25 2.25 0 01-2.25 2.25h-1.5v2.128a2.251 2.251 0 11-1.5 0V8.5h-1.5A2.25 2.25 0 013.5 6.25v-.878a2.25 2.25 0 111.5 0zM5 3.25a.75.75 0 10-1.5 0 .75.75 0 001.5 0zm6.75.75a.75.75 0 100-1.5.75.75 0 000 1.5zm-3 8.75a.75.75 0 10-1.5 0 .75.75 0 001.5 0z"/>
-                    </svg>
-                    ${repo.forks_count}
-                  </span>
-                  <span class="repo-meta-item">Updated ${timeAgo(repo.pushed_at)}</span>
-                </div>
-              </div>
-            `;
-          }).join('');
-        } catch (err) {
-          console.error('GitHub fetch failed:', err);
-          reposContainer.innerHTML = `
-            <div class="repos-error">
-              Couldn't load repositories right now.<br>
-              <a href="https://github.com/${GITHUB_USERNAME}" target="_blank" rel="noopener">View my GitHub profile →</a>
-            </div>
-          `;
-        }
-      }
-      loadRepos();
-    </script>
-  </body>
+// Build section sticky scroll
+const build = document.getElementById('build');
+if(build) {
+  const caps = [
+    "Raw exports arrive with duplicates, blanks and mixed formats.",
+    "Data is structured, modeled, and KPIs are defined for accuracy.",
+    "Interactive dashboards visualize trends and performance.",
+    "Insights are delivered, empowering data-driven decisions."
+  ];
+  const steps = document.querySelectorAll('.steps li');
+  const cap = document.getElementById('cap');
+  
+  window.addEventListener('scroll', () => {
+    const rect = build.getBoundingClientRect();
+    const height = build.offsetHeight - window.innerHeight;
+    if(rect.top <= 0 && rect.bottom >= window.innerHeight) {
+      const progress = Math.min(1, Math.max(0, -rect.top / height));
+      const step = Math.min(3, Math.floor(progress * 4));
+      
+      build.setAttribute('data-s', step);
+      steps.forEach((s, i) => s.classList.toggle('on', i === step));
+      cap.innerText = caps[step];
+    }
+  });
+}
+</script>
+</body>
 </html>
